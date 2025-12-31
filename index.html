@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Người Anh Yêu 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg1: #fff0f6;
+            --bg2: #ffe4f0;
+            --accent: #ff6b9d;
+            --accent-2: #ffa8cc;
+            --lavender: #E9D5FF;
+            --muted: #8b8b8b;
+            --card-shadow: 0 20px 60px rgba(255,107,157,0.15);
+        }
+
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;min-height:100vh;
+            background:linear-gradient(135deg,#fff0f6 0%,#ffe4f0 50%,#ffd6e8 100%);
+            background-attachment:fixed;
+            font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial,sans-serif;color:#333;display:flex;justify-content:center;padding:36px 16px;
+            position:relative;overflow-x:hidden;
+        }
+        body::before{
+            content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+            background-image:radial-gradient(circle at 20% 30%,rgba(255,182,193,0.15) 0%,transparent 50%),
+                             radial-gradient(circle at 80% 70%,rgba(255,192,203,0.15) 0%,transparent 50%),
+                             radial-gradient(circle at 50% 50%,rgba(255,228,240,0.1) 0%,transparent 70%);
+            pointer-events:none;
+            animation:bgPulse 15s ease-in-out infinite;
+        }
+        @keyframes bgPulse{
+            0%,100%{opacity:0.6}
+            50%{opacity:1}
+        }
+
+        .stage{width:100%;max-width:1080px;position:relative;z-index:1}
+
+        /* NAV / header */
+        .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;animation:slideDown 0.6s cubic-bezier(.2,.9,.2,1)}
+        @keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+        .brand{display:flex;align-items:center;gap:14px}
+        .logo{
+            width:58px;height:58px;border-radius:16px;
+            background:linear-gradient(135deg,#ff6b9d 0%,#ffa8cc 100%);
+            display:grid;place-items:center;color:#fff;font-weight:700;
+            box-shadow:0 12px 30px rgba(255,107,157,0.3),inset 0 -2px 8px rgba(0,0,0,0.1);
+            font-size:1.8rem;
+            animation:logoBounce 2s ease-in-out infinite;
+            position:relative;
+        }
+        .logo::after{
+            content:'';position:absolute;inset:-3px;border-radius:18px;
+            background:linear-gradient(135deg,rgba(255,255,255,0.3),transparent);
+            pointer-events:none;
+        }
+        @keyframes logoBounce{
+            0%,100%{transform:translateY(0) scale(1)}
+            50%{transform:translateY(-8px) scale(1.05)}
+        }
+        .brand h1{
+            font-family:'Dancing Script',cursive;margin:0;font-size:1.8rem;
+            background:linear-gradient(135deg,#d0124e,#ff6b9d);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .brand p{margin:0;font-size:0.9rem;color:var(--muted)}
+
+        .controls-top{display:flex;align-items:center;gap:10px}
+        .btn{
+            background:linear-gradient(135deg,#fff 0%,#fffbfd 100%);
+            border:2px solid rgba(255,107,157,0.2);
+            padding:10px 18px;border-radius:12px;cursor:pointer;
+            box-shadow:0 6px 20px rgba(255,107,157,0.12);
+            transition:all 0.3s cubic-bezier(.2,.9,.2,1);
+            font-weight:600;color:#d0124e;
+            position:relative;overflow:hidden;
+        }
+        .btn::before{
+            content:'';position:absolute;inset:0;
+            background:linear-gradient(135deg,rgba(255,107,157,0.1),transparent);
+            opacity:0;transition:opacity 0.3s;
+        }
+        .btn:hover{
+            transform:translateY(-3px);
+            box-shadow:0 12px 32px rgba(255,107,157,0.25);
+            border-color:rgba(255,107,157,0.4);
+        }
+        .btn:hover::before{opacity:1}
+        .btn:active{transform:translateY(-1px)}
+        .icon-btn{
+            display:inline-grid;place-items:center;padding:10px;border-radius:12px;
+            background:linear-gradient(135deg,#fff,#fffbfd);
+            border:2px solid rgba(255,107,157,0.2);
+            cursor:pointer;transition:all 0.3s;
+            font-size:1.2rem;
+        }
+        .icon-btn:hover{
+            transform:scale(1.1) rotate(5deg);
+            box-shadow:0 8px 24px rgba(255,107,157,0.2);
+        }
+
+        /* hero */
+        .hero{
+            background:linear-gradient(135deg,#ffffff 0%,#fff8fd 100%);
+            border-radius:24px;padding:32px;
+            border:2px solid rgba(255,159,177,0.3);
+            box-shadow:var(--card-shadow),0 0 0 1px rgba(255,255,255,0.8) inset;
+            display:flex;gap:24px;align-items:center;margin-bottom:32px;
+            animation:heroFloat 3s ease-in-out infinite;
+            position:relative;overflow:hidden;
+        }
+        .hero::before{
+            content:'';position:absolute;top:-50%;right:-50%;
+            width:200%;height:200%;
+            background:radial-gradient(circle,rgba(255,182,193,0.1) 0%,transparent 70%);
+            animation:heroGlow 8s linear infinite;
+        }
+        @keyframes heroFloat{
+            0%,100%{transform:translateY(0)}
+            50%{transform:translateY(-8px)}
+        }
+        @keyframes heroGlow{
+            from{transform:rotate(0deg)}
+            to{transform:rotate(360deg)}
+        }
+        .hero .left{flex:1;position:relative;z-index:1}
+        .hero h2{
+            font-family:'Dancing Script',cursive;margin:0;font-size:2.2rem;
+            background:linear-gradient(135deg,#d0124e,#ff6b9d);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            background-clip:text;
+            text-shadow:0 2px 8px rgba(255,107,157,0.2);
+        }
+        .hero p{margin:12px 0 0;color:var(--muted);font-size:1.05rem}
+        .hero .cta{margin-top:18px}
+
+        /* grid */
+        .love-grid{
+            display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+            gap:24px;margin-top:10px;
+        }
+        .card{
+            background:linear-gradient(135deg,#ffffff 0%,#fffbfd 100%);
+            border-radius:20px;padding:24px;
+            display:flex;flex-direction:column;align-items:center;gap:14px;
+            border:2px solid rgba(255,159,177,0.25);
+            box-shadow:0 10px 30px rgba(255,107,157,0.08);
+            transition:all 0.4s cubic-bezier(.2,.9,.2,1);
+            position:relative;
+            animation:cardFadeIn 0.6s cubic-bezier(.2,.9,.2,1) backwards;
+        }
+        .card::before{
+            content:'';position:absolute;inset:-2px;border-radius:22px;
+            background:linear-gradient(135deg,rgba(255,107,157,0.3),rgba(255,182,193,0.3));
+            opacity:0;transition:opacity 0.4s;z-index:-1;
+        }
+        .card:hover{
+            transform:translateY(-12px) scale(1.02);
+            box-shadow:0 20px 50px rgba(255,107,157,0.2);
+        }
+        .card:hover::before{opacity:1}
+
+        /* read marker */
+        .card.read{
+            opacity:0.72;
+            box-shadow:0 6px 20px rgba(0,0,0,0.06);
+            transform:translateY(-6px) scale(0.995);
+        }
+        .card.read::after{
+            content:'Đã đọc';
+            position:absolute;
+            top:10px;
+            right:10px;
+            font-size:0.8rem;
+            padding:6px 8px;
+            background:rgba(255,255,255,0.95);
+            border-radius:12px;
+            color:#d0124e;
+            border:1px solid rgba(208,18,78,0.06);
+            box-shadow:0 6px 18px rgba(255,107,157,0.06);
+            pointer-events:none;
+        }
+        @keyframes cardFadeIn{
+            from{opacity:0;transform:translateY(30px) scale(0.9)}
+            to{opacity:1;transform:translateY(0) scale(1)}
+        }
+        .card:nth-child(1){animation-delay:0.1s}
+        .card:nth-child(2){animation-delay:0.2s}
+        .card:nth-child(3){animation-delay:0.3s}
+        .card:nth-child(4){animation-delay:0.4s}
+        .card:nth-child(5){animation-delay:0.5s}
+        .card:nth-child(6){animation-delay:0.6s}
+        .card .preview{
+            font-size:0.95rem;color:#6b6b6b;text-align:center;padding:0 6px;
+            line-height:1.5;
+        }
+
+        /* envelope svg & open animation */
+        .envelope{
+            background:transparent;border:none;padding:0;cursor:pointer;
+            transition:transform 0.3s cubic-bezier(.2,.9,.2,1);
+            filter:drop-shadow(0 4px 12px rgba(255,107,157,0.15));
+        }
+        .envelope:hover{transform:scale(1.1) rotate(3deg)}
+        .envelope svg{width:96px;height:auto;display:block}
+        .flap{
+            transform-origin:center top;
+            transition:transform .4s cubic-bezier(.2,.9,.2,1);
+        }
+        .card.open .flap{
+            transform:translateY(-32%) rotateX(40deg);
+            filter:drop-shadow(0 8px 16px rgba(255,107,157,0.3));
+        }
+
+        /* sending animation */
+        .sending{animation:flyUp .9s ease forwards}
+        @keyframes flyUp{to{transform:translateY(-260px) rotate(-18deg) scale(.92);opacity:0}}
+
+        /* modal */
+        .modal-overlay{
+            display:none;position:fixed;inset:0;
+            background:linear-gradient(135deg,rgba(255,240,246,0.7),rgba(255,228,240,0.8));
+            backdrop-filter:blur(12px);
+            z-index:900;align-items:center;justify-content:center;padding:20px;
+            animation:fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        .letter-dialog{
+            width:100%;max-width:560px;border-radius:24px;
+            background:linear-gradient(135deg,#ffffff 0%,#fffbfd 100%);
+            padding:36px;
+            border:2px solid rgba(255,107,157,0.3);
+            box-shadow:0 30px 80px rgba(255,107,157,0.25),0 0 0 1px rgba(255,255,255,0.8) inset;
+            animation:scaleIn 0.5s cubic-bezier(.2,.9,.2,1);
+            position:relative;overflow:hidden;
+        }
+        .letter-dialog::before{
+            content:'';position:absolute;top:0;left:0;right:0;height:6px;
+            background:linear-gradient(90deg,#ff6b9d,#ffa8cc,#ffd6e8,#ffa8cc,#ff6b9d);
+            background-size:200% 100%;
+            animation:shimmer 3s linear infinite;
+        }
+        @keyframes scaleIn{
+            from{opacity:0;transform:scale(0.8) translateY(30px)}
+            to{opacity:1;transform:scale(1) translateY(0)}
+        }
+        @keyframes shimmer{
+            from{background-position:200% center}
+            to{background-position:-200% center}
+        }
+        .letter-dialog h2{
+            font-family:'Dancing Script',cursive;margin:0;
+            font-size:2rem;
+            background:linear-gradient(135deg,#d0124e,#ff6b9d);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .message{
+            margin-top:16px;font-size:1.1rem;color:#444;min-height:96px;
+            line-height:1.8;
+            padding:20px;background:rgba(255,240,246,0.3);
+            border-radius:16px;border:1px solid rgba(255,107,157,0.15);
+        }
+
+        .dialog-row{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:10px}
+        .nav-group{display:flex;gap:8px}
+
+        .caret{
+            display:inline-block;width:2px;
+            background:var(--accent);
+            animation:blink 1s steps(1) infinite;
+            height:1.1em;margin-left:6px;
+        }
+        @keyframes blink{50%{opacity:0}}
+
+        /* sparkles */
+        .sparkle{
+            position:absolute;width:10px;height:10px;border-radius:50%;
+            background:radial-gradient(circle at 30% 30%,#fff,rgba(255,214,235,1));
+            pointer-events:none;
+            animation:spark 0.8s ease-out forwards;
+            box-shadow:0 0 8px rgba(255,107,157,0.6);
+        }
+        @keyframes spark{
+            0%{transform:scale(0) rotate(0deg);opacity:1}
+            100%{transform:scale(2) rotate(180deg);opacity:0}
+        }
+
+        /* heart-shaped confetti particles (DOM-based) */
+        .heart-particle{
+            position:absolute;left:0;top:0;pointer-events:none;z-index:1200;
+            font-size:18px;line-height:1;opacity:1;transform:translate(0,0) scale(1);
+            transition:transform 900ms cubic-bezier(.2,.9,.2,1),opacity 900ms ease;
+            text-shadow:0 6px 18px rgba(201,24,74,0.2);
+        }
+        .heart-particle.small{font-size:14px}
+        .heart-particle.large{font-size:22px}
+        .heart-pulse{animation:pulse 900ms ease-out}
+        @keyframes pulse{0%{transform:scale(0.9)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+        /* floating hearts */
+        .floating-heart{
+            position:fixed;bottom:-50px;
+            font-size:24px;
+            animation:floatUp 6s linear forwards;
+            pointer-events:none;z-index:1000;
+            filter:drop-shadow(0 2px 8px rgba(255,107,157,0.4));
+        }
+        @keyframes floatUp{
+            0%{transform:translateY(0) rotate(0deg);opacity:0}
+            10%{opacity:0.8}
+            90%{opacity:0.8}
+            100%{transform:translateY(-100vh) rotate(360deg);opacity:0}
+        }
+
+        /* helper */
+        .muted{color:var(--muted);font-size:0.95rem}
+        .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+        /* footer */
+        footer{
+            margin-top:40px;text-align:center;color:var(--muted);
+            font-size:0.95rem;
+            padding:20px;background:rgba(255,255,255,0.6);
+            border-radius:16px;border:1px solid rgba(255,107,157,0.1);
+        }
+
+        /* responsive */
+        @media(max-width:560px){
+            .hero{flex-direction:column;align-items:flex-start;padding:24px}
+            .hero h2{font-size:1.6rem}
+            .brand h1{font-size:1.4rem}
+            .brand p{display:none}
+            .logo{width:52px;height:52px}
+            .love-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
+            .card{padding:18px}
+            .envelope svg{width:80px}
+            .letter-dialog{padding:24px}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stage">
+        <div class="topbar">
+            <div class="brand">
+                <div class="logo">💌</div>
+                <div>
+                    <h1>Gửi Người Yêu Bé Nhỏ</h1>
+                    <p class="muted">Chúc mừng năm mới 2026 — gửi tình yêu bằng những bức thư nhỏ xinh</p>
+                </div>
+            </div>
+
+            <div class="controls-top">
+                <button class="btn" id="sendAll">Gửi tất cả</button>
+                <button class="icon-btn" id="themeToggle" title="Chuyển giao diện">🌙</button>
+                <button class="icon-btn" id="helpBtn" title="Hướng dẫn">❓</button>
+            </div>
+        </div>
+
+        <div class="hero">
+            <div class="left">
+                <h2>Những lá thư nhỏ, nụ cười lớn 💖</h2>
+                <p class="muted">Chọn một phong bì để mở — bạn có thể dùng phím ← → để chuyển, Esc để đóng.</p>
+                <div class="cta"><button class="btn" id="surpriseStart">Bất ngờ cho em</button></div>
+            </div>
+            <div class="right">
+                <svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true">
+                    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff9fb1"/><stop offset="1" stop-color="#ffd6e0"/></linearGradient></defs>
+                    <path d="M50 80 L20 50 A14 14 0 1 1 50 25 A14 14 0 1 1 80 50 Z" fill="url(#g)" opacity="0.95"></path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="love-grid" role="list">
+            <div class="card" data-index="0" role="listitem">
+                <button class="envelope" aria-label="Mở thư 1" data-index="0">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="8" width="60" height="34" rx="6" fill="#fff" stroke="#ffd0db" stroke-width="1.5"/><g class="flap"><path d="M2 10 L32 28 L62 10 Z" fill="#ffb3c1"/></g></svg>
+                </button>
+                <div class="preview">Lời nhắn ấm áp cho năm mới...</div>
+            </div>
+
+            <div class="card" data-index="1" role="listitem">
+                <button class="envelope" aria-label="Mở thư 2" data-index="1">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="8" width="60" height="34" rx="6" fill="#fff" stroke="#ffd0db" stroke-width="1.5"/><g class="flap"><path d="M2 10 L32 28 L62 10 Z" fill="#ffd6e0"/></g></svg>
+                </button>
+                <div class="preview">Một lời hẹn hò cho chúng mình ✨</div>
+            </div>
+
+            <div class="card" data-index="2" role="listitem">
+                <button class="envelope" aria-label="Mở thư 3" data-index="2">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="8" width="60" height="34" rx="6" fill="#fff" stroke="#ffd0db" stroke-width="1.5"/><g class="flap"><path d="M2 10 L32 28 L62 10 Z" fill="#ffe9f1"/></g></svg>
+                </button>
+                <div class="preview">Nơi yên bình của anh 🏠</div>
+            </div>
+
+            <div class="card" data-index="3" role="listitem">
+                <button class="envelope" aria-label="Mở thư 4" data-index="3">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="8" width="60" height="34" rx="6" fill="#fff" stroke="#ffd0db" stroke-width="1.5"/><g class="flap"><path d="M2 10 L32 28 L62 10 Z" fill="#ffdfe9"/></g></svg>
+                </button>
+                <div class="preview">Điều ước bình dị cho ngày mai ☀️</div>
+            </div>
+
+            <div class="card" data-index="4" role="listitem">
+                <button class="envelope" aria-label="Mở thư 5" data-index="4">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="8" width="60" height="34" rx="6" fill="#fff" stroke="#ffd0db" stroke-width="1.5"/><g class="flap"><path d="M2 10 L32 28 L62 10 Z" fill="#ffdfe9"/></g></svg>
+                </button>
+                <div class="preview">Cảm ơn em vì tất cả 💖</div>
+            </div>
+
+            <div class="card" data-index="5" role="listitem">
+                <button class="envelope" aria-label="Mở thư 6" data-index="5">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="8" width="60" height="34" rx="6" fill="#fff" stroke="#ffd0db" stroke-width="1.5"/><g class="flap"><path d="M2 10 L32 28 L62 10 Z" fill="#ffecf4"/></g></svg>
+                </button>
+                <div class="preview">Mãi bên nhau — 365 nụ cười 🌹</div>
+            </div>
+
+            <div class="card" data-index="6" role="listitem">
+                <button class="envelope" aria-label="Mở thư 7" data-index="6">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="8" width="60" height="34" rx="6" fill="#fff" stroke="#ffd0db" stroke-width="1.5"/><g class="flap"><path d="M2 10 L32 28 L62 10 Z" fill="#ffeef7"/></g></svg>
+                </button>
+                <div class="preview">Anh yêu cách em cười mỗi ngày 💫</div>
+            </div>
+
+            <div class="card" data-index="7" role="listitem">
+                <button class="envelope" aria-label="Mở thư 8" data-index="7">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="8" width="60" height="34" rx="6" fill="#fff" stroke="#ffd0db" stroke-width="1.5"/><g class="flap"><path d="M2 10 L32 28 L62 10 Z" fill="#fff2f8"/></g></svg>
+                </button>
+                <div class="preview">Gửi em nắng mai — chúc sáng an lành ☀️</div>
+            </div>
+
+            <div class="card" data-index="8" role="listitem">
+                <button class="envelope" aria-label="Mở thư 9" data-index="8">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="8" width="60" height="34" rx="6" fill="#fff" stroke="#ffd0db" stroke-width="1.5"/><g class="flap"><path d="M2 10 L32 28 L62 10 Z" fill="#fff6fb"/></g></svg>
+                </button>
+                <div class="preview">Những khoảnh khắc giản dị, ấm áp 💕</div>
+            </div>
+
+            <div class="card" data-index="9" role="listitem">
+                <button class="envelope" aria-label="Mở thư 10" data-index="9">
+                    <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="8" width="60" height="34" rx="6" fill="#fff" stroke="#ffd0db" stroke-width="1.5"/><g class="flap"><path d="M2 10 L32 28 L62 10 Z" fill="#fff9fc"/></g></svg>
+                </button>
+                <div class="preview">Thư ôm nhẹ — anh luôn ở đây 🤗</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal-overlay" id="overlay" aria-hidden="true">
+        <div class="letter-dialog" role="dialog" aria-modal="true" aria-labelledby="letterTitle" aria-describedby="message">
+            <h2 id="letterTitle">Dear Love...</h2>
+            <div id="message" class="message" tabindex="0" aria-live="polite"></div>
+
+            <div class="dialog-row">
+                <div class="nav-group">
+                    <button class="btn" id="prevBtn" aria-label="Thư trước">‹ Trước</button>
+                    <button class="btn" id="nextBtn" aria-label="Thư sau">Sau ›</button>
+                    <button class="btn" id="surpriseBtn" aria-label="Gợi ý">🎲 Gợi ý</button>
+                </div>
+
+                <div style="display:flex;gap:8px;align-items:center">
+                    <button class="icon-btn" id="soundToggle" aria-pressed="false" title="Bật/tắt âm">🔔</button>
+                    <button class="btn" id="closeBtn">Gấp lại ❤️</button>
+                </div>
+            </div>
+
+            <div id="announce" class="sr-only" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <script>
+        // Core messages
+        const loveMessages = [
+            { title: "Gửi Em yêu,", text: "Năm mới 2026, chúc tình yêu của chúng mình luôn bền chặt. Cảm ơn vì đã là mảnh ghép hoàn hảo nhất đời anh! 🥂" },
+            { title: "Lời hứa năm mới,", text: "Năm nay chúng mình sẽ cùng nhau đi nhiều nơi hơn, ăn nhiều món ngon hơn và yêu nhau nhiều hơn năm cũ nhé! ✈️" },
+            { title: "Dành riêng cho em,", text: "Dù thế giới ngoài kia có xoay chuyển thế nào, vòng tay này vẫn luôn là nơi yên bình nhất dành cho em. Yêu thương! 🏠" },
+            { title: "Điều ước năm 2026,", text: "Ước gì mỗi sáng thức dậy trong năm 2026, người đầu tiên anh thấy luôn là nụ cười rạng rỡ của em! ☀️" },
+            { title: "Cảm ơn vì tất cả,", text: "Cảm ơn em vì một năm qua đã luôn thấu hiểu và bao dung. Năm mới hãy để anh chăm sóc em nhiều hơn nhé! 💖" },
+            { title: "Mãi mãi bên nhau,", text: "Chúc mừng năm mới người thương! 365 ngày tới sẽ là 365 ngày hạnh phúc nhất khi chúng mình có nhau! 🌹" },
+            { title: "Những điều nhỏ bé,", text: "Anh yêu cách em cười, cách em nhìn thế giới — mỗi ngày bên em đều là điều quý giá nhất. ❤️" },
+            { title: "Gửi em nắng mai,", text: "Mong mỗi sáng em thức dậy với niềm vui và biết rằng em luôn được yêu thương vô tận. ☀️" },
+            { title: "Cho những khoảnh khắc,", text: "Cả những im lặng cũng trở nên ấm áp khi có em bên cạnh. Cảm ơn em vì là lý do khiến anh mỉm cười. 💕" },
+            { title: "Thư nhỏ gửi em,", text: "Nếu một ngày mệt mỏi, hãy nhớ về mình — anh ở đây, sẵn sàng ôm em và đi qua mọi thứ cùng em. 🤗" }
+        ];
+
+        // little floating hearts
+        function createHeart(){
+            const heart=document.createElement('div');
+            heart.className='floating-heart';
+            heart.innerHTML='💖';
+            heart.style.left=Math.random()*100+'vw';
+            heart.style.fontSize=(12+Math.random()*18)+'px';
+            heart.style.animationDuration=(Math.random()*3+5)+'s';
+            heart.style.opacity=(0.6+Math.random()*0.5).toString();
+            document.body.appendChild(heart);
+            setTimeout(()=>heart.remove(),7000);
+        }
+        setInterval(createHeart,900);
+
+        // elements
+        const overlay = document.getElementById('overlay');
+        const titleEl = document.getElementById('letterTitle');
+        const messageEl = document.getElementById('message');
+        const closeBtn = document.getElementById('closeBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const soundToggle = document.getElementById('soundToggle');
+        const announceEl = document.getElementById('announce');
+        const themeToggle = document.getElementById('themeToggle');
+        const sendAllBtn = document.getElementById('sendAll');
+        const surpriseStart = document.getElementById('surpriseStart');
+        const helpBtn = document.getElementById('helpBtn');
+
+        let lastFocused = null; 
+        let currentIndex = 0; 
+        let typingCancel = null; 
+        let audioCtx = null; 
+        let soundOn = false; 
+        let theme = localStorage.getItem('theme') || 'light';
+        let surpriseHeartInterval = null; // interval id for heart bursts while reading surprise
+        // dedicated surprise messages for the hero "Bất ngờ cho em" button (pick one at random)
+        const surpriseStartMessages = [
+            {
+                title: "Bất ngờ dành cho em 💌",
+                text: "Anh đã chuẩn bị một bất ngờ nhỏ: một buổi tối thật ấm áp chỉ dành cho hai chúng mình — ánh đèn nhẹ, nụ cười em, và một lời hứa giữ trọn. Mong em thích nó! ❤️"
+            },
+            {
+                title: "Khoảnh khắc cho hai ta ✨",
+                text: "Có một kế hoạch nho nhỏ: cùng nhau đi dạo, ăn món em thích và kể nhau nghe hết ước mơ. Anh mong đêm đó sẽ có em bên cạnh. 💕"
+            },
+            {
+                title: "Một điều ngọt ngào bất chợt 🍰",
+                text: "Hôm nay anh gửi em một điều ngọt ngào — một lời hứa: giữ cho em luôn cười, luôn an toàn và luôn hạnh phúc. Em có đồng ý không? 😊"
+            }
+        ];
+
+        // typing effect
+        function typeText(el, text, speed=28){ 
+            if(typingCancel) typingCancel(); 
+            el.innerHTML=''; 
+            let i=0; 
+            let caret=document.createElement('span'); 
+            caret.className='caret'; 
+            el.appendChild(caret); 
+            let cancelled=false; 
+            typingCancel=()=>{cancelled=true}; 
+            return new Promise(resolve=>{ 
+                (function step(){ 
+                    if(cancelled){ 
+                        el.innerHTML=''; 
+                        let span=document.createElement('span'); 
+                        span.className='typing'; 
+                        span.textContent=text; 
+                        el.appendChild(span); 
+                        el.appendChild(caret); 
+                        typingCancel=null; 
+                        resolve(); 
+                        return 
+                    } 
+                    if(i<text.length){ 
+                        caret.remove(); 
+                        let span=el.querySelector('.typing')||document.createElement('span'); 
+                        span.className='typing'; 
+                        span.textContent=text.slice(0,i+1); 
+                        if(!el.contains(span)) el.appendChild(span); 
+                        el.appendChild(caret); 
+                        i++; 
+                        setTimeout(step,speed+Math.random()*35) 
+                    } else { 
+                        typingCancel=null; 
+                        resolve() 
+                    } 
+                })() 
+            }) 
+        }
+
+        // audio
+        function ensureAudio(){ 
+            if(!audioCtx) audioCtx=new (window.AudioContext || window.webkitAudioContext)() 
+        }
+        function playChime(){ 
+            if(!soundOn) return; 
+            ensureAudio();
+            let o=audioCtx.createOscillator();
+            let g=audioCtx.createGain();
+            o.type='sine';
+            o.frequency.setValueAtTime(523.25,audioCtx.currentTime);
+            g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.3,audioCtx.currentTime+0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+1);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start();
+            o.stop(audioCtx.currentTime+1);
+        }
+        function playSendSound(){ 
+            if(!soundOn) return; 
+            ensureAudio();
+            let o=audioCtx.createOscillator();
+            let g=audioCtx.createGain();
+            o.type='triangle';
+            o.frequency.setValueAtTime(261.63,audioCtx.currentTime);
+            o.frequency.exponentialRampToValueAtTime(130.81,audioCtx.currentTime+0.5);
+            g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.3,audioCtx.currentTime+0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.5);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start();
+            o.stop(audioCtx.currentTime+0.5);
+        }
+        // open letter
+        async function openLetter(index){
+            currentIndex=index;
+            const card=document.querySelector(`.card[data-index="${index}"]`);
+            card.classList.add('open');
+            // mark as read and persist state
+            card.classList.add('read');
+            saveRead(index);
+            playChime();
+            await typeText(titleEl,loveMessages[index].title,32);
+            await typeText(messageEl,loveMessages[index].text,28);
+            announceEl.textContent=`Đã mở thư ${index+1}: ${loveMessages[index].title}`;
+            overlay.style.display='flex';
+            overlay.setAttribute('aria-hidden','false');
+            messageEl.focus();
+        }
+        // close letter
+        function closeLetter(){
+            const card=document.querySelector(`.card[data-index="${currentIndex}"]`);
+            if (card) card.classList.remove('open');
+            overlay.style.display='none';
+            overlay.setAttribute('aria-hidden','true');
+            announceEl.textContent='Đã đóng thư';
+            // stop heart bursts and cleanup
+            if(surpriseHeartInterval){ clearInterval(surpriseHeartInterval); surpriseHeartInterval = null; }
+            document.querySelectorAll('.heart-particle').forEach(h=>h.remove());
+            if(lastFocused) lastFocused.focus();
+        }
+        // navigate letters
+        function navigateLetter(direction){
+            let newIndex;
+            if (currentIndex === -1) {
+                // from surprise state, jump to start or end
+                newIndex = direction === 1 ? 0 : loveMessages.length - 1;
+            } else {
+                newIndex = currentIndex + direction;
+                if (newIndex < 0) newIndex = loveMessages.length - 1;
+                if (newIndex >= loveMessages.length) newIndex = 0;
+                const prevCard = document.querySelector(`.card[data-index="${currentIndex}"]`);
+                if (prevCard) prevCard.classList.remove('open');
+            }
+            openLetter(newIndex);
+        }
+
+        // persistence for read messages
+        function saveRead(index){
+            try{
+                const reads = JSON.parse(localStorage.getItem('readMessages')||'[]');
+                if(!reads.includes(index)){
+                    reads.push(index);
+                    localStorage.setItem('readMessages', JSON.stringify(reads));
+                }
+            }catch(e){ console.warn('saveRead failed', e); }
+        }
+        function loadRead(){
+            try{
+                const reads = JSON.parse(localStorage.getItem('readMessages')||'[]');
+                reads.forEach(idx=>{
+                    const c=document.querySelector(`.card[data-index="${idx}"]`);
+                    if(c) c.classList.add('read');
+                });
+            }catch(e){ console.warn('loadRead failed', e); }
+        }
+        // initialize read markers
+        loadRead();
+        // surprise generator
+        function choice(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+        function generateSurpriseMessage(){
+            const titles = ["Bất ngờ nho nhỏ:", "Một điều bí mật:", "Gửi đến em — một bất ngờ!", "Tin vui đây nè!"];
+            const opens = ["Hôm nay anh gửi em một điều bất ngờ", "Anh tặng em một lời ngọt ngào bất chợt", "Đây là một bức thư đặc biệt dành cho em", "Gửi em một khoảnh khắc ấm áp bất chợt"];
+            const middles = ["một bữa tối dưới ánh đèn lấp lánh", "một chuyến đi ngắn chỉ có hai đứa", "một nụ cười mà anh giữ trong túi suốt ngày", "một kế hoạch nhỏ để khiến em cười"];
+            const ends = ["Mong em mỉm cười cả ngày! 💫", "Yêu em nhiều lắm — luôn vậy nhé! 💕", "Hẹn em một khoảnh khắc thật dễ thương sắp tới! ✨", "Gửi một cái ôm nhẹ cho em — nhớ nhé! 🤗"];
+            const title = choice(titles);
+            const text = `${choice(opens)} — ${choice(middles)}. ${choice(ends)}`;
+            return { title, text };
+        }
+        async function showSurprise(sourceEl, msgOverride){
+            try {
+                console.debug('showSurprise called', { sourceEl });
+                const msg = msgOverride || generateSurpriseMessage();
+                currentIndex = -1; // mark as surprise
+                titleEl.innerText = msg.title;
+                messageEl.innerHTML = '';
+
+                // clear any open cards
+                document.querySelectorAll('.card.open').forEach(c => c.classList.remove('open'));
+
+                overlay.style.display = 'flex';
+                overlay.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                if (sourceEl) sourceEl.closest('.card')?.classList.add('open');
+                lastFocused = document.activeElement;
+                closeBtn.focus();
+                announceEl.textContent = `${msg.title} — ${msg.text.slice(0,40)}...`;
+                playChime();
+                confettiBurst();
+                createDialogSparkles(10);
+                // start heart-shaped fireworks while the surprise is open
+                heartBurst();
+                if (surpriseHeartInterval) clearInterval(surpriseHeartInterval);
+                surpriseHeartInterval = setInterval(()=>heartBurst(), 1200);
+                await typeText(messageEl, msg.text);
+                messageEl.focus();
+                return true;
+            } catch (err) {
+                console.error('Error in showSurprise:', err);
+                // Fallback: show an alert to the user and open a random existing letter
+                alert('Xin lỗi, có lỗi xảy ra khi tạo thư bất ngờ. Mở 1 thư ngẫu nhiên thay thế.');
+                const randomIndex = Math.floor(Math.random() * loveMessages.length);
+                openLetter(randomIndex);
+                return false;
+            }
+        }
+        // toggle sound
+        function toggleSound(){
+            soundOn=!soundOn;
+            soundToggle.setAttribute('aria-pressed',soundOn.toString());
+            soundToggle.textContent=soundOn?'🔔':'🔕';
+        }
+        // toggle theme
+        function toggleTheme(){
+            if(theme==='light'){
+                document.body.style.background='linear-gradient(135deg,#1e1e2f 0%,#2c2c3e 50%,#3a3a4e 100%)';
+                document.body.style.color='#eee';
+                theme='dark';
+                themeToggle.textContent='☀️';
+            } else {
+                document.body.style.background='linear-gradient(135deg,#fff0f6 0%,#ffe4f0 50%,#ffd6e8 100%)';
+                document.body.style.color='#333';
+                theme='light';
+                themeToggle.textContent='🌙';
+            }
+            localStorage.setItem('theme',theme);
+        }
+        // send all letters
+        function sendAllLetters(){
+            const cards=document.querySelectorAll('.card');
+            cards.forEach((card,index)=>{
+                setTimeout(()=>{
+                    card.classList.add('sending');
+                    playSendSound();
+                    createSparkles(card);
+                    setTimeout(()=>{
+                        card.style.visibility='hidden';
+                    },900);
+                },index*300);
+            });
+        }
+        // create sparkles over a card (used when sending individual cards)
+        function createSparkles(card){
+            const rect=card.getBoundingClientRect();
+            for(let i=0;i<15;i++){
+                const sparkle=document.createElement('div');
+                sparkle.className='sparkle';
+                sparkle.style.left=(rect.left + Math.random()*rect.width) + 'px';
+                sparkle.style.top=(rect.top + Math.random()*rect.height) + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(()=>sparkle.remove(),800);
+            }
+        }
+
+        // create sparkles inside dialog (used for surprise)
+        function createDialogSparkles(count=8){
+            const dlg=document.querySelector('.letter-dialog');
+            if(!dlg) return;
+            const rect=dlg.getBoundingClientRect();
+            for(let i=0;i<count;i++){
+                const sparkle=document.createElement('div');
+                sparkle.className='sparkle';
+                sparkle.style.left=(rect.left + rect.width*(0.25+Math.random()*0.5)) + 'px';
+                sparkle.style.top=(rect.top + rect.height*(0.2+Math.random()*0.6)) + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(()=>sparkle.remove(),900);
+            }
+        }
+
+        // heart-shaped burst (DOM based) used for surprise messages
+        function heartBurst(count=14, rect){
+            const dlg=document.querySelector('.letter-dialog');
+            const r = rect || (dlg ? dlg.getBoundingClientRect() : {left:window.innerWidth/2,top:window.innerHeight/2,width:120,height:120});
+            const centerX = r.left + r.width/2;
+            const centerY = r.top + r.height/2;
+            const hearts = ['💖','💘','💕','💓','💗'];
+            for(let i=0;i<count;i++){
+                const h = document.createElement('div');
+                h.className = 'heart-particle ' + (Math.random()>0.6 ? 'large' : 'small');
+                h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+                h.style.left = centerX + 'px';
+                h.style.top = centerY + 'px';
+                document.body.appendChild(h);
+                const angle = Math.random()*Math.PI*2;
+                const dist = 40 + Math.random()*140;
+                const dx = Math.cos(angle)*dist;
+                const dy = Math.sin(angle)*dist - (20 + Math.random()*30);
+                requestAnimationFrame(()=> {
+                    h.style.transform = `translate(${dx}px, ${dy}px) rotate(${(Math.random()*60-30)}deg) scale(${1 + Math.random()*0.6})`;
+                    h.style.opacity = '0';
+                    h.classList.add('heart-pulse');
+                });
+                setTimeout(()=>h.remove(),1300);
+            }
+        }
+
+        // event listeners
+        document.querySelectorAll('.envelope').forEach(btn=>{
+            btn.addEventListener('click',e=>{
+                lastFocused=e.currentTarget;
+                const index=parseInt(e.currentTarget.getAttribute('data-index'));
+                openLetter(index);
+            });
+        });
+        closeBtn.addEventListener('click',closeLetter);
+        prevBtn.addEventListener('click',()=>navigateLetter(-1));
+        nextBtn.addEventListener('click',()=>navigateLetter(1));
+        // Attach surprise handlers safely (guarded)
+        if (surpriseBtn) {
+            surpriseBtn.addEventListener('click', (e) => { console.debug('surpriseBtn clicked'); lastFocused = e.currentTarget; showSurprise(e.currentTarget); });
+        } else {
+            console.warn('surpriseBtn element not found');
+        }
+        soundToggle?.addEventListener('click',toggleSound);
+        themeToggle?.addEventListener('click',toggleTheme);
+        sendAllBtn?.addEventListener('click',sendAllLetters);
+        if (surpriseStart) {
+            surpriseStart.addEventListener('click', e => { console.debug('surpriseStart clicked'); lastFocused = e.currentTarget; const msg = (Math.random() < 0.6) ? choice(surpriseStartMessages) : generateSurpriseMessage(); showSurprise(e.currentTarget, msg); });
+        } else {
+            console.warn('surpriseStart element not found');
+        }
+        helpBtn.addEventListener('click',()=>{
+            alert('Hướng dẫn sử dụng:\n\n- Nhấp vào một phong bì để mở thư.\n- Sử dụng phím ← và → để chuyển giữa các thư.\n- Nhấn Esc để đóng thư.\n- Bấm "Gửi tất cả" để gửi tất cả các thư cùng lúc.\n- Bấm "Bất ngờ cho em" để mở một bức thư bất ngờ độc đáo (khác hoàn toàn).');
+        });
+        document.addEventListener('keydown',e=>{
+            if(overlay.style.display==='flex'){
+                if(e.key==='ArrowLeft'){
+                    e.preventDefault();
+                    navigateLetter(-1);
+                } else if(e.key==='ArrowRight'){
+                    e.preventDefault();
+                    navigateLetter(1);
+                } else if(e.key==='Escape'){
+                    e.preventDefault();
+                    closeLetter();
+                }
+            }
+        });
+        // initialize theme
+        if(theme==='dark'){
+            document.body.style.background='linear-gradient(135deg,#1e1e2f 0%,#2c2c3e 50%,#3a3a4e 100%)';
+            document.body.style.color='#eee';
+            themeToggle.textContent='☀️';
+        }
+    </script>
+</body>
+</html>
